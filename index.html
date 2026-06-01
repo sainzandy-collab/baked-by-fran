@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Baked by Fran</title>
+<meta name="description" content="Gestión de costos y recetas para Baked by Fran">
+<meta name="theme-color" content="#E8A4B8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Baked by Fran">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#E8A4B8;--rose-light:#F5D6E2;--rose-pale:#FDF0F5;--rose-deep:#C4637E;--cream:#FBF7F0;--cream-mid:#F2EAD8;--gold:#C9A84C;--gold-light:#E8D5A3;--brown:#8B6347;--white:#FFFFFF;--text-dark:#3D2B1F;--text-mid:#7A5C4A;--text-light:#B8967A;--border:rgba(200,150,120,0.2);--shadow:0 2px 20px rgba(180,120,100,0.12);--radius:16px;--radius-sm:10px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text-dark);height:100vh;overflow:hidden;font-size:14px}
+.app{display:flex;height:100vh}
+.sidebar{width:220px;min-width:220px;background:var(--white);border-right:1px solid var(--border);display:flex;flex-direction:column;height:100vh;overflow-y:auto}
+.sidebar-logo{padding:24px 20px 20px;border-bottom:1px solid var(--border);text-align:center}
+.logo-img-wrap{width:72px;height:72px;border-radius:50%;border:3px solid var(--rose-light);overflow:hidden;margin:0 auto 10px;background:var(--rose-pale);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .2s}
+.logo-img-wrap:hover{border-color:var(--rose)}
+.logo-img-wrap img{width:100%;height:100%;object-fit:cover}
+.logo-placeholder{font-size:28px}
+.logo-name{font-family:'Playfair Display',serif;font-size:15px;color:var(--text-dark);font-weight:500}
+.logo-sub{font-size:11px;color:var(--text-light);letter-spacing:.05em;margin-top:2px}
+.nav{flex:1;padding:16px 12px;display:flex;flex-direction:column;gap:4px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius-sm);cursor:pointer;color:var(--text-mid);font-size:13.5px;font-weight:400;transition:all .15s;border:none;background:none;width:100%;text-align:left;font-family:'DM Sans',sans-serif}
+.nav-item:hover{background:var(--rose-pale);color:var(--rose-deep)}
+.nav-item.active{background:var(--rose-light);color:var(--rose-deep);font-weight:500}
+.nav-icon{font-size:16px}
+.sidebar-footer{padding:16px 12px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:4px}
+.main{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+.topbar{background:var(--white);border-bottom:1px solid var(--border);padding:16px 28px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;position:sticky;top:0;z-index:10}
+.topbar-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:500;color:var(--text-dark)}
+.topbar-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:50px;border:1px solid var(--border);background:var(--white);color:var(--text-mid);font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .15s;font-weight:400;white-space:nowrap}
+.btn:hover{background:var(--rose-pale);color:var(--rose-deep);border-color:var(--rose)}
+.btn-primary{background:var(--rose);border-color:var(--rose);color:var(--white)}
+.btn-primary:hover{background:var(--rose-deep);border-color:var(--rose-deep);color:var(--white)}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:var(--white)}
+.btn-gold:hover{background:#b8963e;border-color:#b8963e;color:var(--white)}
+.btn-green{background:#6aaa64;border-color:#6aaa64;color:var(--white)}
+.btn-green:hover{background:#559050;color:var(--white)}
+.content{padding:28px;flex:1}
+.section{display:none}
+.section.active{display:block}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.stat-card{background:var(--white);border-radius:var(--radius);padding:20px;border:1px solid var(--border);position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.stat-card.rose::before{background:var(--rose)}.stat-card.gold::before{background:var(--gold)}.stat-card.brown::before{background:var(--brown)}.stat-card.green::before{background:#7EB87A}
+.stat-label{font-size:11px;color:var(--text-light);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.stat-value{font-family:'Playfair Display',serif;font-size:26px;font-weight:500;color:var(--text-dark)}
+.stat-sub{font-size:11px;color:var(--text-light);margin-top:4px}
+.panel{background:var(--white);border-radius:var(--radius);border:1px solid var(--border)}
+.panel-header{padding:16px 20px;border-bottom:1px solid var(--border);font-family:'Playfair Display',serif;font-size:15px;font-weight:500;color:var(--text-dark);display:flex;align-items:center;justify-content:space-between}
+.panel-body{padding:20px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.recipe-ranking{display:flex;flex-direction:column;gap:10px}
+.rank-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--radius-sm);background:var(--rose-pale)}
+.rank-num{width:24px;height:24px;border-radius:50%;background:var(--rose);color:white;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center}
+.rank-info{flex:1}.rank-name{font-size:13px;font-weight:500;color:var(--text-dark)}.rank-profit{font-size:11px;color:var(--text-light)}
+.rank-pct{font-size:12px;font-weight:500;color:#4A8C46;background:#EEF6EE;padding:3px 8px;border-radius:20px}
+.activity-list{display:flex;flex-direction:column;gap:10px}
+.activity-item{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-mid);padding-bottom:10px;border-bottom:1px solid var(--border)}
+.activity-item:last-child{border-bottom:none;padding-bottom:0}
+.activity-dot{width:8px;height:8px;border-radius:50%;background:var(--rose);flex-shrink:0}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:10px 14px;color:var(--text-light);font-weight:500;font-size:11px;letter-spacing:.05em;text-transform:uppercase;border-bottom:1px solid var(--border)}
+td{padding:12px 14px;border-bottom:1px solid rgba(200,150,120,.08);color:var(--text-dark);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--rose-pale)}
+.tag{display:inline-flex;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500}
+.tag-rose{background:var(--rose-light);color:var(--rose-deep)}.tag-gold{background:var(--gold-light);color:#7A6020}.tag-green{background:#E6F4E4;color:#4A8C46}.tag-brown{background:#F0E6DA;color:var(--brown)}.tag-blue{background:#E4EEF8;color:#3A6EA8}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group.full{grid-column:1/-1}
+label{font-size:12px;color:var(--text-light);letter-spacing:.04em;font-weight:500}
+input,select,textarea{padding:10px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);font-family:'DM Sans',sans-serif;font-size:13.5px;color:var(--text-dark);background:var(--white);outline:none;transition:border .15s;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--rose)}
+textarea{resize:vertical;min-height:80px}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(60,30,20,.35);z-index:1000;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:var(--white);border-radius:var(--radius);width:560px;max-width:95vw;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(100,50,30,.2)}
+.modal-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.modal-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:500;color:var(--text-dark)}
+.modal-body{padding:24px}
+.modal-footer{padding:16px 24px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px}
+.btn-icon{width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:var(--white);color:var(--text-mid);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;transition:all .15s}
+.btn-icon:hover{background:var(--rose-pale);color:var(--rose-deep)}
+.btn-icon.danger:hover{background:#FEE;color:#C00}
+.recipes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.recipe-card{background:var(--white);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;transition:box-shadow .2s}
+.recipe-card:hover{box-shadow:var(--shadow)}
+.recipe-img{height:130px;background:var(--rose-pale);display:flex;align-items:center;justify-content:center;font-size:40px;overflow:hidden}
+.recipe-img img{width:100%;height:100%;object-fit:cover}
+.recipe-body{padding:14px}
+.recipe-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:500;color:var(--text-dark);margin-bottom:4px}
+.recipe-desc{font-size:12px;color:var(--text-light);margin-bottom:12px;line-height:1.5}
+.recipe-stats{display:flex;flex-direction:column;gap:6px}
+.recipe-stat-row{display:flex;justify-content:space-between;align-items:center}
+.recipe-stat-label{font-size:11px;color:var(--text-light)}
+.recipe-stat-val{font-size:13px;font-weight:500;color:var(--text-dark)}
+.recipe-stat-val.profit{color:#4A8C46}
+.recipe-profit-bar{height:3px;background:var(--cream-mid);border-radius:2px;overflow:hidden;margin-top:10px}
+.recipe-profit-fill{height:100%;background:var(--rose);border-radius:2px}
+.recipe-actions{display:flex;gap:6px;padding:0 14px 14px;flex-wrap:wrap}
+.calc-card{background:var(--white);border-radius:var(--radius);border:1px solid var(--border);padding:24px;max-width:580px}
+.calc-result{background:var(--rose-pale);border-radius:var(--radius-sm);padding:20px;margin-top:20px;display:flex;gap:16px;flex-wrap:wrap}
+.calc-res-item{flex:1;text-align:center;min-width:90px}
+.calc-res-label{font-size:11px;color:var(--text-light);margin-bottom:4px}
+.calc-res-val{font-family:'Playfair Display',serif;font-size:22px;font-weight:500;color:var(--text-dark)}
+.calc-res-val.good{color:#4A8C46}.calc-res-val.bad{color:#C85050}
+.search-bar{display:flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--border);border-radius:50px;padding:8px 16px;margin-bottom:20px}
+.search-bar input{border:none;background:transparent;flex:1;font-size:13.5px;outline:none;padding:0;width:auto}
+.dolar-box{background:var(--gold-light);border-radius:var(--radius-sm);padding:10px 16px;display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.dolar-box label{color:var(--brown);font-size:12px;white-space:nowrap;margin:0}
+.dolar-box input{background:white;max-width:130px;padding:6px 10px;width:auto}
+.dolar-box .dolar-info{font-size:12px;color:var(--brown)}
+.ing-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;background:var(--rose-pale);padding:8px 12px;border-radius:var(--radius-sm);flex-wrap:wrap}
+.ing-row select{flex:2;min-width:120px}
+.ing-row input{flex:1;min-width:60px}
+.ing-row .ing-cost{font-size:12px;color:var(--text-light);min-width:70px;text-align:right;white-space:nowrap}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--text-dark);color:white;padding:12px 20px;border-radius:var(--radius-sm);font-size:13px;z-index:9999;transform:translateY(100px);opacity:0;transition:all .3s;pointer-events:none}
+.toast.show{transform:translateY(0);opacity:1}
+.photo-drop{border:2px dashed var(--rose-light);border-radius:var(--radius);padding:32px;text-align:center;cursor:pointer;transition:all .2s;background:var(--rose-pale)}
+.photo-drop:hover{border-color:var(--rose);background:var(--rose-light)}
+.photo-drop p{color:var(--text-light);font-size:13px;margin-top:8px}
+.empty-state{text-align:center;padding:60px 20px;color:var(--text-light)}
+.empty-state .empty-icon{font-size:48px;margin-bottom:12px}
+.empty-state p{font-size:13px;line-height:1.7}
+.separator{height:1px;background:var(--border);margin:16px 0}
+.backup-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.backup-card{background:var(--white);border-radius:var(--radius);border:1px solid var(--border);padding:24px;text-align:center}
+.backup-card .backup-icon{font-size:36px;margin-bottom:12px}
+.backup-card h3{font-family:'Playfair Display',serif;font-size:16px;font-weight:500;color:var(--text-dark);margin-bottom:6px}
+.backup-card p{font-size:12px;color:var(--text-light);margin-bottom:16px;line-height:1.6}
+.ing-list{margin-bottom:16px}
+/* BRAND HEADER */
+.brand-header{background:var(--white);border-bottom:1px solid var(--border);padding:18px 28px 14px;text-align:center;flex-shrink:0}
+.brand-header-inner{display:flex;align-items:center;justify-content:center;gap:14px}
+.brand-header-name{font-family:'Playfair Display',serif;font-size:26px;font-weight:600;color:var(--rose-deep);letter-spacing:.04em}
+.brand-header-deco{color:var(--gold);font-size:14px}
+.brand-header-sub{font-size:11px;color:var(--text-light);letter-spacing:.1em;text-transform:uppercase;margin-top:3px}
+/* COSTOS FIJOS */
+.costos-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+.costo-card{background:var(--white);border-radius:var(--radius);border:1px solid var(--border);padding:16px}
+.costo-card-title{font-size:12px;color:var(--text-light);letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
+.costo-card-val{font-family:'Playfair Display',serif;font-size:22px;font-weight:500;color:var(--text-dark)}
+/* FACTURA */
+.factura-preview{background:var(--white);border-radius:var(--radius);border:2px solid var(--rose-light);padding:32px;max-width:520px}
+.factura-header{text-align:center;margin-bottom:24px;border-bottom:2px solid var(--rose-light);padding-bottom:20px}
+.factura-brand{font-family:'Playfair Display',serif;font-size:28px;color:var(--rose-deep);font-weight:600}
+.factura-sub{font-size:12px;color:var(--text-light);letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+.factura-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px}
+.factura-row:last-child{border-bottom:none}
+.factura-total{display:flex;justify-content:space-between;padding:12px 0;font-weight:600;font-size:16px;border-top:2px solid var(--rose-light);margin-top:8px}
+.factura-mp{margin-top:20px;text-align:center;background:var(--rose-pale);border-radius:var(--radius-sm);padding:16px}
+.factura-mp a{color:var(--rose-deep);font-weight:500;text-decoration:none;font-size:14px}
+/* NOTAS */
+.notas-area{width:100%;min-height:400px;border:1px solid var(--border);border-radius:var(--radius);padding:20px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text-dark);background:var(--white);resize:vertical;line-height:1.7}
+/* HAMBURGER */
+.hamburger{display:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:500;background:var(--rose-deep);color:white;border:none;border-radius:50px;padding:12px 28px;font-size:15px;cursor:pointer;box-shadow:0 4px 20px rgba(196,99,126,.4);font-family:'DM Sans',sans-serif;white-space:nowrap}
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(60,30,20,.4);z-index:200}
+.sidebar-overlay.open{display:block}
+/* MOBILE */
+@media(max-width:700px){
+  body{overflow:auto;height:auto}
+  .app{flex-direction:column;height:auto;min-height:100vh}
+  .sidebar{position:fixed;top:0;left:0;height:100vh;width:260px;z-index:300;transform:translateX(-100%);transition:transform .25s ease;box-shadow:4px 0 24px rgba(100,50,30,.15)}
+  .sidebar.open{transform:translateX(0)}
+  .main{width:100%;overflow-y:auto}
+  .hamburger{display:flex;align-items:center;gap:8px}
+  .brand-header{padding:14px 16px 10px}
+  .brand-header-name{font-size:20px}
+  .topbar{padding:12px 16px}
+  .topbar-title{font-size:16px}
+  .content{padding:16px 14px 90px}
+  .stats-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .stat-value{font-size:20px}
+  .two-col,.backup-grid,.form-grid,.costos-grid{grid-template-columns:1fr}
+  .recipes-grid{grid-template-columns:1fr}
+  .modal{width:95vw!important;max-width:95vw!important}
+  .calc-result{flex-wrap:wrap}
+  .calc-res-item{min-width:80px}
+}
+
+/* NOTA CARD */
+.nota-card{background:var(--white);border-radius:var(--radius);border:1px solid var(--border);padding:16px;position:relative;transition:box-shadow .2s}
+.nota-card:hover{box-shadow:var(--shadow)}
+.nota-card-title{font-family:'Playfair Display',serif;font-size:15px;font-weight:500;color:var(--text-dark);margin-bottom:4px;cursor:pointer}
+.nota-card-preview{font-size:12px;color:var(--text-light);line-height:1.5;max-height:60px;overflow:hidden;white-space:pre-wrap}
+.nota-card-date{font-size:11px;color:var(--text-light);margin-top:8px}
+.nota-card-actions{position:absolute;top:12px;right:12px;display:flex;gap:4px}
+.notas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+/* PAGO SELECTOR */
+.pago-selector{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.pago-btn{padding:8px 14px;border-radius:50px;border:1px solid var(--border);background:var(--white);color:var(--text-mid);font-size:13px;cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif}
+.pago-btn.active{background:var(--rose);border-color:var(--rose);color:white}
+/* SHARE BUTTONS */
+.share-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn-wa{background:#25D366;border-color:#25D366;color:white}
+.btn-wa:hover{background:#1db954;color:white}
+.btn-mail{background:#4A90D9;border-color:#4A90D9;color:white}
+.btn-mail:hover{background:#357abd;color:white}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+<button class="hamburger" onclick="toggleSidebar()">☰ Menú</button>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-img-wrap" onclick="document.getElementById('logoInput').click()">
+      <img id="logoImg" src="" alt="" style="display:none">
+      <span class="logo-placeholder" id="logoPlaceholder">🎂</span>
+    </div>
+    <input type="file" id="logoInput" accept="image/*" style="display:none" onchange="changeLogo(event)">
+    <div class="logo-name" id="brandName">Baked by Fran</div>
+    <div class="logo-sub">Gestión de Costos</div>
+  </div>
+  <div class="nav">
+    <button class="nav-item active" onclick="showSection('dashboard',this)"><span class="nav-icon">🏠</span> Dashboard</button>
+    <button class="nav-item" onclick="showSection('insumos',this)"><span class="nav-icon">🧈</span> Insumos</button>
+    <button class="nav-item" onclick="showSection('costosExtra',this)"><span class="nav-icon">⚙️</span> Costos extra</button>
+    <button class="nav-item" onclick="showSection('recetas',this)"><span class="nav-icon">📖</span> Recetas</button>
+    <button class="nav-item" onclick="showSection('calculadora',this)"><span class="nav-icon">🧮</span> Calculadora</button>
+    <button class="nav-item" onclick="showSection('factura',this)"><span class="nav-icon">🧾</span> Factura cliente</button>
+    <button class="nav-item" onclick="showSection('notas',this)"><span class="nav-icon">📝</span> Notas</button>
+  </div>
+  <div class="sidebar-footer">
+    <button class="nav-item" onclick="showSection('backup',this)"><span class="nav-icon">💾</span> Backup</button>
+    <button class="nav-item" onclick="showSection('config',this)"><span class="nav-icon">🔧</span> Configuración</button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+<div class="brand-header">
+  <div class="brand-header-inner">
+    <div class="brand-header-deco">✦</div>
+    <div class="brand-header-name">Baked by Fran</div>
+    <div class="brand-header-deco">✦</div>
+  </div>
+  <div class="brand-header-sub">Gestión de costos &amp; recetas</div>
+</div>
+
+<!-- DASHBOARD -->
+<section id="sec-dashboard" class="section active">
+  <div class="topbar"><div class="topbar-title">Dashboard</div><div class="topbar-actions"><button class="btn" onclick="refreshDashboard()">↻ Actualizar</button></div></div>
+  <div class="content">
+    <div class="stats-grid" id="dashStats"></div>
+    <div class="two-col">
+      <div class="panel"><div class="panel-header">🏆 Recetas más rentables</div><div class="panel-body"><div class="recipe-ranking" id="topRecipes"></div></div></div>
+      <div class="panel"><div class="panel-header">🕐 Actividad reciente</div><div class="panel-body"><div class="activity-list" id="activityList"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- INSUMOS -->
+<section id="sec-insumos" class="section">
+  <div class="topbar"><div class="topbar-title">Insumos</div><div class="topbar-actions"><button class="btn btn-primary" onclick="openModal('modalInsumo')">+ Agregar insumo</button></div></div>
+  <div class="content">
+    <div class="dolar-box">
+      <label>💵 Cotización del dólar:</label>
+      <input type="number" id="cotizacionDolar" placeholder="Ej: 1200" step="1" oninput="saveDolarRate()">
+      <span class="dolar-info" id="dolarInfo">Ingresá la cotización para convertir precios en USD</span>
+    </div>
+    <div class="search-bar"><span>🔍</span><input type="text" id="searchInsumo" placeholder="Buscar insumo..." oninput="renderInsumos()"></div>
+    <div class="panel">
+      <div class="panel-body" style="padding:0">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Insumo</th><th>Categoría</th><th>Precio</th><th>Moneda</th><th>Cantidad</th><th>Unidad</th><th>Precio/unidad</th><th>Link</th><th></th></tr></thead>
+            <tbody id="insumosTable"></tbody>
+          </table>
+        </div>
+        <div id="insumosEmpty" class="empty-state" style="display:none"><div class="empty-icon">🧈</div><p>No hay insumos cargados todavía.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COSTOS EXTRA -->
+<section id="sec-costosExtra" class="section">
+  <div class="topbar"><div class="topbar-title">Costos extra</div><div class="topbar-actions"><button class="btn" onclick="saveCostosExtra()">💾 Guardar</button></div></div>
+  <div class="content">
+    <p style="font-size:13px;color:var(--text-light);margin-bottom:20px">Estos costos se suman automáticamente al costo total de cada receta.</p>
+    <div class="costos-grid">
+      <div class="panel"><div class="panel-header">👷 Mano de obra</div><div class="panel-body">
+        <div class="form-group"><label>COSTO POR HORA ($)</label><input type="number" id="ce_mano_hora" placeholder="Ej: 2000" oninput="calcCostosExtra()"></div>
+        <div class="form-group" style="margin-top:12px"><label>HORAS POR TORTA</label><input type="number" id="ce_mano_horas" placeholder="Ej: 3" oninput="calcCostosExtra()"></div>
+        <div style="margin-top:12px;font-size:13px;color:var(--text-light)">Total: <strong id="ce_mano_total" style="color:var(--text-dark)">$0</strong></div>
+      </div></div>
+      <div class="panel"><div class="panel-header">💡 Servicios (luz/gas)</div><div class="panel-body">
+        <div class="form-group"><label>COSTO MENSUAL ($)</label><input type="number" id="ce_servicios_mes" placeholder="Ej: 15000" oninput="calcCostosExtra()"></div>
+        <div class="form-group" style="margin-top:12px"><label>TORTAS POR MES</label><input type="number" id="ce_servicios_tortas" placeholder="Ej: 10" oninput="calcCostosExtra()"></div>
+        <div style="margin-top:12px;font-size:13px;color:var(--text-light)">Por torta: <strong id="ce_servicios_total" style="color:var(--text-dark)">$0</strong></div>
+      </div></div>
+      <div class="panel"><div class="panel-header">🚚 Logística / Correo</div><div class="panel-body">
+        <div class="form-group"><label>COSTO PROMEDIO POR ENVÍO ($)</label><input type="number" id="ce_logistica" placeholder="Ej: 3500" oninput="calcCostosExtra()"></div>
+        <div style="margin-top:12px;font-size:12px;color:var(--text-light)">Se agrega al precio de venta si corresponde.</div>
+      </div></div>
+      <div class="panel"><div class="panel-header">💳 Mercado Pago</div><div class="panel-body">
+        <div class="form-group"><label>COMISIÓN MP (%)</label><input type="number" id="ce_mp_pct" placeholder="Ej: 6.5" step="0.01" oninput="calcCostosExtra()"></div>
+        <div class="form-group" style="margin-top:12px"><label>LINK DE PAGO MP (URL)</label><input type="text" id="ce_mp_link" placeholder="https://mpago.la/..."></div>
+        <div style="margin-top:12px;font-size:13px;color:var(--text-light)">Comisión estimada sobre precio de venta.</div>
+      </div></div>
+    </div>
+    <div class="panel" style="margin-top:4px">
+      <div class="panel-header">📊 Resumen de costos extra por torta</div>
+      <div class="panel-body" id="costosExtraResumen"></div>
+    </div>
+  </div>
+</section>
+
+<!-- RECETAS -->
+<section id="sec-recetas" class="section">
+  <div class="topbar"><div class="topbar-title">Recetas</div><div class="topbar-actions"><button class="btn btn-primary" onclick="openModalReceta()">+ Nueva receta</button></div></div>
+  <div class="content">
+    <div class="search-bar"><span>🔍</span><input type="text" id="searchReceta" placeholder="Buscar receta..." oninput="renderRecetas()"></div>
+    <div class="recipes-grid" id="recetasGrid"></div>
+    <div id="recetasEmpty" class="empty-state" style="display:none"><div class="empty-icon">📖</div><p>No hay recetas cargadas todavía.</p></div>
+  </div>
+</section>
+
+<!-- CALCULADORA -->
+<section id="sec-calculadora" class="section">
+  <div class="topbar"><div class="topbar-title">Calculadora de precios</div></div>
+  <div class="content">
+    <div class="calc-card">
+      <div class="form-grid">
+        <div class="form-group"><label>COSTO DE INGREDIENTES ($)</label><input type="number" id="calcCosto" placeholder="Ej: 3500" oninput="calcular()"></div>
+        <div class="form-group"><label>PRECIO DE VENTA ($)</label><input type="number" id="calcVenta" placeholder="Ej: 8000" oninput="calcular()"></div>
+        <div class="form-group"><label>PORCIONES</label><input type="number" id="calcPorciones" placeholder="Ej: 12" value="12" oninput="calcular()"></div>
+        <div class="form-group"><label>MARGEN OBJETIVO (%) → calcula precio ideal</label><input type="number" id="calcMargen" placeholder="Ej: 60" oninput="calcularDesdeMargen()"></div>
+        <div class="form-group"><label>INCLUIR MANO DE OBRA</label><select id="calcIncMano" onchange="calcular()"><option value="1">Sí</option><option value="0">No</option></select></div>
+        <div class="form-group"><label>INCLUIR LOGÍSTICA</label><select id="calcIncLogistica" onchange="calcular()"><option value="1">Sí</option><option value="0">No</option></select></div>
+      </div>
+      <div class="calc-result" id="calcResult"><div style="color:var(--text-light);font-size:13px;width:100%">Ingresá costo y precio de venta para ver los resultados.</div></div>
+      <div class="separator"></div>
+      <div style="font-size:12px;color:var(--text-light)">💡 Los costos extra (mano de obra, servicios, MP) se suman automáticamente desde la sección Costos extra.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FACTURA CLIENTE -->
+<section id="sec-factura" class="section">
+  <div class="topbar"><div class="topbar-title">Factura / Remito</div>
+    <div class="topbar-actions">
+      <button class="btn btn-primary" onclick="imprimirFactura()">🖨️ PDF</button>
+      <button class="btn btn-wa" onclick="compartirWhatsApp()">📲 WhatsApp</button>
+      <button class="btn btn-mail" onclick="compartirMail()">📧 Email</button>
+    </div>
+  </div>
+  <div class="content">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start">
+      <div>
+        <div class="panel" style="margin-bottom:16px">
+          <div class="panel-header">Datos del pedido</div>
+          <div class="panel-body">
+            <div class="form-group" style="margin-bottom:12px"><label>NOMBRE DEL CLIENTE</label><input type="text" id="fac_cliente" placeholder="Ej: María González" oninput="renderFactura()"></div>
+            <div class="form-group" style="margin-bottom:12px"><label>DESCRIPCIÓN DEL PEDIDO</label><textarea id="fac_desc" placeholder="Ej: Torta de cumpleaños — chocolate y frambuesa, 3 pisos, 20 porciones..." oninput="renderFactura()" style="min-height:80px"></textarea></div>
+            <div class="form-group" style="margin-bottom:12px"><label>FECHA DE ENTREGA</label><input type="text" id="fac_fecha" placeholder="Ej: Sábado 15 de junio" oninput="renderFactura()"></div>
+            <div class="form-group" style="margin-bottom:12px"><label>PRECIO TOTAL ($) — el que ve el cliente</label><input type="number" id="fac_precio" placeholder="Ej: 25000" oninput="renderFactura()"></div>
+            <div class="form-group" style="margin-bottom:12px"><label>SEÑA / ADELANTO ($)</label><input type="number" id="fac_sena" placeholder="Ej: 10000" oninput="renderFactura()"></div>
+            <div class="form-group" style="margin-bottom:12px">
+              <label>FORMA DE PAGO</label>
+              <div class="pago-selector" id="pagoSelector">
+                <button type="button" class="pago-btn active" onclick="setPago('mercadopago',this)">💳 Mercado Pago</button>
+                <button type="button" class="pago-btn" onclick="setPago('efectivo',this)">💵 Efectivo</button>
+                <button type="button" class="pago-btn" onclick="setPago('transferencia',this)">🏦 Transferencia</button>
+                <button type="button" class="pago-btn" onclick="setPago('deposito',this)">📥 Depósito</button>
+              </div>
+            </div>
+            <div id="fac_mp_row" class="form-group" style="margin-bottom:12px"><label>LINK DE MERCADO PAGO</label><input type="text" id="fac_mp" placeholder="https://mpago.la/..." oninput="renderFactura()"></div>
+            <div id="fac_cbu_row" class="form-group" style="margin-bottom:12px;display:none"><label>CBU / ALIAS</label><input type="text" id="fac_cbu" placeholder="Ej: bakedbyfran.mp" oninput="renderFactura()"></div>
+            <div class="form-group" style="margin-top:4px"><label>NOTA ADICIONAL</label><textarea id="fac_nota" placeholder="¡Gracias por tu pedido! Ante cualquier consulta escribime." oninput="renderFactura()" style="min-height:60px"></textarea></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:12px;color:var(--text-light);margin-bottom:8px;letter-spacing:.05em;text-transform:uppercase">Vista previa</div>
+        <div class="factura-preview" id="facturaPreview"></div>
+        <div class="share-btns">
+          <button class="btn btn-wa" onclick="compartirWhatsApp()">📲 Compartir por WhatsApp</button>
+          <button class="btn btn-mail" onclick="compartirMail()">📧 Enviar por Email</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTAS -->
+<section id="sec-notas" class="section">
+  <div class="topbar"><div class="topbar-title">Notas</div><div class="topbar-actions"><button class="btn btn-primary" onclick="openModalNota()">+ Nueva nota</button></div></div>
+  <div class="content">
+    <div class="notas-grid" id="notasGrid"></div>
+    <div id="notasEmpty" class="empty-state" style="display:none"><div class="empty-icon">📝</div><p>No hay notas todavía.<br>Creá tu primera nota con el botón +</p></div>
+  </div>
+</section>
+
+<!-- BACKUP -->
+<section id="sec-backup" class="section">
+  <div class="topbar"><div class="topbar-title">Backup y exportación</div></div>
+  <div class="content">
+    <div class="backup-grid">
+      <div class="backup-card"><div class="backup-icon">⬇️</div><h3>Exportar backup</h3><p>Guardá todos tus datos en un archivo JSON.</p><button class="btn btn-primary" onclick="exportBackup()">Exportar JSON</button></div>
+      <div class="backup-card"><div class="backup-icon">⬆️</div><h3>Importar backup</h3><p>Recuperá tus datos desde un backup anterior.</p><button class="btn" onclick="document.getElementById('importFile').click()">Importar JSON</button><input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)"></div>
+      <div class="backup-card"><div class="backup-icon">📄</div><h3>Exportar CSV</h3><p>Lista de recetas para Excel o Sheets.</p><button class="btn btn-gold" onclick="exportCSV()">Exportar CSV</button></div>
+      <div class="backup-card"><div class="backup-icon">📊</div><h3>Excel de receta</h3><p>Exportá una receta completa con costos en Excel.</p><button class="btn btn-gold" onclick="exportExcelReceta()">Exportar Excel</button></div>
+      <div class="backup-card"><div class="backup-icon">🖨️</div><h3>Exportar PDF</h3><p>Resumen imprimible con recetas y costos.</p><button class="btn btn-gold" onclick="exportPDF()">Exportar PDF</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIG -->
+<section id="sec-config" class="section">
+  <div class="topbar"><div class="topbar-title">Configuración</div></div>
+  <div class="content">
+    <div class="panel" style="max-width:480px">
+      <div class="panel-header">Nombre del emprendimiento</div>
+      <div class="panel-body">
+        <div class="form-group"><label>NOMBRE</label><input type="text" id="configBrandName" placeholder="Ej: Baked by Fran" value="Baked by Fran" oninput="updateBrandName()"></div>
+        <div style="margin-top:16px"><label style="display:block;margin-bottom:8px">LOGO / FOTO DE PERFIL</label>
+          <div class="photo-drop" onclick="document.getElementById('logoInput').click()"><div style="font-size:32px">🖼️</div><p>Clic para subir foto o logo</p></div>
+        </div>
+        <div style="margin-top:16px"><button class="btn btn-primary" onclick="showToast('Configuración guardada ✓')">Guardar</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div></div><!-- /main /app -->
+
+<!-- MODAL INSUMO -->
+<div class="modal-overlay" id="modalInsumo">
+  <div class="modal">
+    <div class="modal-header"><div class="modal-title" id="modalInsumoTitle">Agregar insumo</div><button class="btn-icon" onclick="closeModal('modalInsumo')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group"><label>NOMBRE *</label><input type="text" id="ins_nombre" placeholder="Ej: Harina 000"></div>
+        <div class="form-group"><label>CATEGORÍA</label>
+          <select id="ins_categoria">
+            <option value="Harinas y almidones">Harinas y almidones</option>
+            <option value="Lácteos y grasas">Lácteos y grasas</option>
+            <option value="Azúcares">Azúcares</option>
+            <option value="Huevos">Huevos</option>
+            <option value="Chocolates">Chocolates</option>
+            <option value="Frutas y saborizantes">Frutas y saborizantes</option>
+            <option value="Decoración">Decoración</option>
+            <option value="Packaging" selected>Packaging</option>
+            <option value="Servicios">Servicios</option>
+            <option value="Otros">Otros</option>
+          </select>
+        </div>
+        <div class="form-group"><label>PRECIO *</label><input type="number" id="ins_precio" placeholder="Ej: 800" step="0.01" oninput="updateDolarPreview()"></div>
+        <div class="form-group"><label>MONEDA</label>
+          <select id="ins_moneda" onchange="toggleDolarField()">
+            <option value="ARS">$ Pesos</option>
+            <option value="USD">USD Dólares</option>
+          </select>
+        </div>
+        <div class="form-group"><label>CANTIDAD DE COMPRA *</label><input type="number" id="ins_cantidad" placeholder="Ej: 1000" step="0.01"></div>
+        <div class="form-group"><label>UNIDAD</label>
+          <select id="ins_unidad">
+            <option value="g">Gramos (g)</option>
+            <option value="kg">Kilogramos (kg)</option>
+            <option value="ml">Mililitros (ml)</option>
+            <option value="l">Litros (l)</option>
+            <option value="u">Unidades</option>
+            <option value="cda">Cucharadas</option>
+            <option value="cdita">Cucharaditas</option>
+            <option value="taza">Tazas</option>
+          </select>
+        </div>
+        <div class="form-group full"><label>LINK DEL PRODUCTO (opcional)</label><input type="url" id="ins_link" placeholder="https://...donde comprarlo"></div>
+      </div>
+      <div id="dolarPreviewBox" style="display:none;margin-top:12px;background:var(--gold-light);padding:10px 14px;border-radius:10px;font-size:12px;color:var(--brown)">≈ <strong id="dolarPreview">—</strong> ARS</div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('modalInsumo')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveInsumo()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL RECETA -->
+<div class="modal-overlay" id="modalReceta">
+  <div class="modal" style="width:700px;max-width:95vw">
+    <div class="modal-header"><div class="modal-title" id="modalRecetaTitle">Nueva receta</div><button class="btn-icon" onclick="closeModal('modalReceta')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group"><label>NOMBRE *</label><input type="text" id="rec_nombre" placeholder="Ej: Torta de chocolate"></div>
+        <div class="form-group"><label>PORCIONES</label><input type="number" id="rec_porciones" placeholder="Ej: 12" value="12" oninput="calcRecetaCosto()"></div>
+        <div class="form-group full"><label>DESCRIPCIÓN</label><textarea id="rec_descripcion" placeholder="Descripción breve..."></textarea></div>
+        <div class="form-group full">
+          <label>FOTO</label>
+          <div style="display:flex;gap:10px;align-items:center">
+            <div id="rec_foto_preview" style="width:72px;height:72px;border-radius:10px;background:var(--rose-pale);display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden;flex-shrink:0;cursor:pointer" onclick="document.getElementById('rec_foto_input').click()">🎂</div>
+            <div><button type="button" class="btn" onclick="document.getElementById('rec_foto_input').click()">Subir foto</button><input type="file" id="rec_foto_input" accept="image/*" style="display:none" onchange="previewRecipeFoto(event)"></div>
+          </div>
+        </div>
+      </div>
+      <div class="separator"></div>
+      <!-- IMPORTAR RECETA TEXTO -->
+      <div style="background:var(--gold-light);border-radius:var(--radius-sm);padding:12px 16px;margin-bottom:16px">
+        <div style="font-size:12px;font-weight:500;color:var(--brown);margin-bottom:8px">✨ Importar receta desde texto</div>
+        <textarea id="recetaTextoImport" placeholder="Pegá acá el texto de la receta (ej: 200g harina, 3 huevos, 150ml leche...) y se detectarán los ingredientes automáticamente." style="min-height:60px;margin-bottom:8px"></textarea>
+        <button type="button" class="btn btn-gold" onclick="parsearRecetaTexto()">Detectar ingredientes</button>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <div style="font-size:13px;font-weight:500;color:var(--text-dark)">Ingredientes</div>
+        <button type="button" class="btn" onclick="addIngRow()">+ Agregar</button>
+      </div>
+      <div id="ingList" class="ing-list"></div>
+      <div style="background:var(--rose-pale);border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:13px">
+        <div style="display:flex;justify-content:space-between"><span style="color:var(--text-light)">Costo ingredientes:</span><strong id="recCostoTotal">$0</strong></div>
+        <div style="display:flex;justify-content:space-between;margin-top:4px"><span style="color:var(--text-light)">+ Mano de obra:</span><strong id="recCostoMano">$0</strong></div>
+        <div style="display:flex;justify-content:space-between;margin-top:4px"><span style="color:var(--text-light)">+ Servicios:</span><strong id="recCostoServicios">$0</strong></div>
+        <div style="display:flex;justify-content:space-between;margin-top:6px;border-top:1px solid var(--border);padding-top:6px"><span style="color:var(--text-dark);font-weight:500">Costo total:</span><strong id="recCostoFinal" style="color:var(--rose-deep)">$0</strong></div>
+        <div style="display:flex;justify-content:space-between;margin-top:4px"><span style="color:var(--text-light)">Por porción:</span><strong id="recCostoPorcion">$0</strong></div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group"><label>PRECIO DE VENTA ($)</label><input type="number" id="rec_precio_venta" placeholder="Ej: 15000" oninput="calcRecetaCosto()"></div>
+        <div class="form-group"><label>GANANCIA ESTIMADA</label><div id="rec_ganancia_display" style="padding:10px 14px;border:1px solid var(--border);border-radius:10px;font-size:13.5px;color:var(--text-light);min-height:40px;display:flex;align-items:center">—</div></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('modalReceta')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveReceta()">Guardar receta</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL EXCEL RECETA -->
+<div class="modal-overlay" id="modalExcelReceta">
+  <div class="modal" style="width:420px">
+    <div class="modal-header"><div class="modal-title">Exportar receta a Excel</div><button class="btn-icon" onclick="closeModal('modalExcelReceta')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label>ELEGIR RECETA</label>
+        <select id="excelRecetaSel"></select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('modalExcelReceta')">Cancelar</button>
+      <button class="btn btn-gold" onclick="generarExcelReceta()">Descargar Excel</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL NOTA -->
+<div class="modal-overlay" id="modalNota">
+  <div class="modal" style="width:520px">
+    <div class="modal-header"><div class="modal-title" id="modalNotaTitle">Nueva nota</div><button class="btn-icon" onclick="closeModal('modalNota')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group" style="margin-bottom:12px"><label>TÍTULO</label><input type="text" id="nota_titulo" placeholder="Ej: Pedidos pendientes, Lista de compras..."></div>
+      <div class="form-group"><label>CONTENIDO</label><textarea id="nota_contenido" placeholder="Escribí acá..." style="min-height:200px"></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('modalNota')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveNota()">Guardar nota</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var data = {insumos:[],recetas:[],dolarRate:null,brandName:'Baked by Fran',logoData:null,activity:[],costosExtra:{mano_hora:0,mano_horas:0,servicios_mes:0,servicios_tortas:0,logistica:0,mp_pct:0,mp_link:''},notas:''};
+var editingInsumoId=null,editingRecetaId=null,currentRecFotoData=null;
+
+function init(){
+  try{var s=localStorage.getItem('misTortasData');if(s){var d=JSON.parse(s);data=Object.assign({costosExtra:{mano_hora:0,mano_horas:0,servicios_mes:0,servicios_tortas:0,logistica:0,mp_pct:0,mp_link:''},notas:''},d);}}catch(e){}
+  if(!data.activity)data.activity=[];
+  if(!data.costosExtra)data.costosExtra={mano_hora:0,mano_horas:0,servicios_mes:0,servicios_tortas:0,logistica:0,mp_pct:0,mp_link:''};
+  if(!data.notas||typeof data.notas==='string')data.notas=[];
+  var el=function(id){return document.getElementById(id);};
+  el('cotizacionDolar').value=data.dolarRate||'';
+  el('configBrandName').value=data.brandName||'Baked by Fran';
+  el('brandName').textContent=data.brandName||'Baked by Fran';
+  if(data.dolarRate)el('dolarInfo').textContent='1 USD = $'+Number(data.dolarRate).toLocaleString('es-AR')+' ARS';
+  if(data.logoData){el('logoImg').src=data.logoData;el('logoImg').style.display='block';el('logoPlaceholder').style.display='none';}
+  // Load costos extra
+  var ce=data.costosExtra;
+  el('ce_mano_hora').value=ce.mano_hora||'';
+  el('ce_mano_horas').value=ce.mano_horas||'';
+  el('ce_servicios_mes').value=ce.servicios_mes||'';
+  el('ce_servicios_tortas').value=ce.servicios_tortas||'';
+  el('ce_logistica').value=ce.logistica||'';
+  el('ce_mp_pct').value=ce.mp_pct||'';
+  el('ce_mp_link').value=ce.mp_link||'';
+  
+  calcCostosExtra();
+  renderAll();
+  renderFactura();
+}
+
+function saveData(){localStorage.setItem('misTortasData',JSON.stringify(data));}
+function renderAll(){renderInsumos();renderRecetas();refreshDashboard();renderNotas();}
+function el(id){return document.getElementById(id);}
+
+// NAV
+function showSection(name,btn){
+  closeSidebar();
+  document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active');});
+  document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('active');});
+  el('sec-'+name).classList.add('active');
+  if(btn)btn.classList.add('active');
+  if(name==='dashboard')refreshDashboard();
+  
+}
+
+// MOBILE
+function toggleSidebar(){var s=document.querySelector('.sidebar'),o=el('sidebarOverlay');if(s.classList.contains('open')){s.classList.remove('open');o.classList.remove('open');}else{s.classList.add('open');o.classList.add('open');}}
+function closeSidebar(){document.querySelector('.sidebar').classList.remove('open');el('sidebarOverlay').classList.remove('open');}
+
+// LOGO
+function changeLogo(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){data.logoData=ev.target.result;el('logoImg').src=ev.target.result;el('logoImg').style.display='block';el('logoPlaceholder').style.display='none';saveData();showToast('Logo actualizado ✓');};r.readAsDataURL(f);}
+function updateBrandName(){var v=el('configBrandName').value||'Baked by Fran';data.brandName=v;el('brandName').textContent=v;saveData();}
+
+// DOLAR
+function saveDolarRate(){data.dolarRate=parseFloat(el('cotizacionDolar').value)||null;el('dolarInfo').textContent=data.dolarRate?'1 USD = $'+Number(data.dolarRate).toLocaleString('es-AR')+' ARS':'Ingresá la cotización';saveData();renderInsumos();calcRecetaCosto();}
+function getPrecioARS(ins){if(ins.moneda==='USD'&&data.dolarRate)return ins.precio*data.dolarRate;return ins.precio;}
+function getPrecioUnitario(ins){var a=getPrecioARS(ins);if(!ins.cantidad||ins.cantidad===0)return 0;return a/ins.cantidad;}
+
+// COSTOS EXTRA
+function calcCostosExtra(){
+  var ce=data.costosExtra;
+  ce.mano_hora=parseFloat(el('ce_mano_hora').value)||0;
+  ce.mano_horas=parseFloat(el('ce_mano_horas').value)||0;
+  ce.servicios_mes=parseFloat(el('ce_servicios_mes').value)||0;
+  ce.servicios_tortas=parseFloat(el('ce_servicios_tortas').value)||0;
+  ce.logistica=parseFloat(el('ce_logistica').value)||0;
+  ce.mp_pct=parseFloat(el('ce_mp_pct').value)||0;
+  ce.mp_link=el('ce_mp_link').value||'';
+  var mano=ce.mano_hora*ce.mano_horas;
+  var serv=ce.servicios_tortas>0?ce.servicios_mes/ce.servicios_tortas:0;
+  el('ce_mano_total').textContent='$'+mano.toLocaleString('es-AR',{maximumFractionDigits:0});
+  el('ce_servicios_total').textContent='$'+serv.toLocaleString('es-AR',{maximumFractionDigits:0});
+  el('costosExtraResumen').innerHTML='<div style="display:flex;flex-direction:column;gap:8px;font-size:13px">'
+    +'<div style="display:flex;justify-content:space-between"><span style="color:var(--text-light)">Mano de obra</span><strong>$'+mano.toLocaleString('es-AR',{maximumFractionDigits:0})+'</strong></div>'
+    +'<div style="display:flex;justify-content:space-between"><span style="color:var(--text-light)">Servicios (luz/gas)</span><strong>$'+serv.toLocaleString('es-AR',{maximumFractionDigits:0})+'</strong></div>'
+    +'<div style="display:flex;justify-content:space-between"><span style="color:var(--text-light)">Logística/Correo</span><strong>$'+ce.logistica.toLocaleString('es-AR',{maximumFractionDigits:0})+'</strong></div>'
+    +'<div style="display:flex;justify-content:space-between"><span style="color:var(--text-light)">Comisión MP</span><strong>'+ce.mp_pct+'%</strong></div>'
+    +'<div style="display:flex;justify-content:space-between;border-top:1px solid var(--border);padding-top:8px;font-weight:600"><span>Total costos extra (sin logística)</span><strong style="color:var(--rose-deep)">$'+(mano+serv).toLocaleString('es-AR',{maximumFractionDigits:0})+'</strong></div>'
+    +'</div>';
+}
+function saveCostosExtra(){
+  calcCostosExtra();
+  saveData();
+  showToast('Costos extra guardados ✓');
+}
+function getCostosExtraTotal(incLogistica){
+  var ce=data.costosExtra;
+  var mano=ce.mano_hora*ce.mano_horas;
+  var serv=ce.servicios_tortas>0?ce.servicios_mes/ce.servicios_tortas:0;
+  var log=incLogistica?ce.logistica:0;
+  return mano+serv+log;
+}
+
+// MODALS
+function openModal(id){el(id).classList.add('open');}
+function closeModal(id){el(id).classList.remove('open');if(id==='modalInsumo')resetInsumoForm();if(id==='modalReceta')resetRecetaForm();}
+
+// INSUMOS
+function resetInsumoForm(){
+  editingInsumoId=null;
+  el('modalInsumoTitle').textContent='Agregar insumo';
+  ['ins_nombre','ins_precio','ins_cantidad','ins_link'].forEach(function(i){el(i).value='';});
+  el('ins_categoria').value='Packaging';
+  el('ins_moneda').value='ARS';
+  el('ins_unidad').value='g';
+  el('dolarPreviewBox').style.display='none';
+}
+function toggleDolarField(){var m=el('ins_moneda').value;el('dolarPreviewBox').style.display=m==='USD'?'block':'none';if(m==='USD')updateDolarPreview();}
+function updateDolarPreview(){var p=parseFloat(el('ins_precio').value)||0;if(data.dolarRate&&p)el('dolarPreview').textContent='$'+(p*data.dolarRate).toLocaleString('es-AR',{maximumFractionDigits:0});else el('dolarPreview').textContent='—';}
+function saveInsumo(){
+  var nombre=el('ins_nombre').value.trim();
+  var precio=parseFloat(el('ins_precio').value);
+  var cantidad=parseFloat(el('ins_cantidad').value);
+  if(!nombre||isNaN(precio)||isNaN(cantidad)){showToast('Completá los campos obligatorios ⚠️');return;}
+  var ins={id:editingInsumoId||Date.now(),nombre:nombre,categoria:el('ins_categoria').value,precio:precio,moneda:el('ins_moneda').value,cantidad:cantidad,unidad:el('ins_unidad').value,link:el('ins_link').value.trim()};
+  if(editingInsumoId){var idx=data.insumos.findIndex(function(i){return i.id===editingInsumoId;});data.insumos[idx]=ins;addActivity('Insumo editado: '+nombre);}
+  else{data.insumos.push(ins);addActivity('Insumo agregado: '+nombre);}
+  saveData();closeModal('modalInsumo');renderInsumos();refreshDashboard();
+  showToast(editingInsumoId?'Insumo actualizado ✓':'Insumo agregado ✓');
+}
+function editInsumo(id){
+  var ins=data.insumos.find(function(i){return i.id===id;});if(!ins)return;
+  editingInsumoId=id;
+  el('modalInsumoTitle').textContent='Editar insumo';
+  el('ins_nombre').value=ins.nombre;el('ins_precio').value=ins.precio;el('ins_cantidad').value=ins.cantidad;
+  el('ins_categoria').value=ins.categoria;el('ins_moneda').value=ins.moneda;el('ins_unidad').value=ins.unidad;
+  el('ins_link').value=ins.link||'';
+  toggleDolarField();openModal('modalInsumo');
+}
+function deleteInsumo(id){
+  if(!confirm('¿Eliminar este insumo?'))return;
+  var ins=data.insumos.find(function(i){return i.id===id;});
+  data.insumos=data.insumos.filter(function(i){return i.id!==id;});
+  addActivity('Insumo eliminado: '+(ins?ins.nombre:''));
+  saveData();renderInsumos();refreshDashboard();showToast('Insumo eliminado');
+}
+function renderInsumos(){
+  var q=(el('searchInsumo')?el('searchInsumo').value:'').toLowerCase();
+  var filtered=data.insumos.filter(function(i){return i.nombre.toLowerCase().indexOf(q)!==-1;});
+  var tbody=el('insumosTable'),empty=el('insumosEmpty');
+  if(filtered.length===0){tbody.innerHTML='';empty.style.display='';return;}
+  empty.style.display='none';
+  var cc={'Harinas y almidones':'tag-brown','Lácteos y grasas':'tag-gold','Azúcares':'tag-rose','Packaging':'tag-blue','Decoración':'tag-rose','Servicios':'tag-green'};
+  tbody.innerHTML=filtered.map(function(ins){
+    var pu=getPrecioUnitario(ins);
+    var cat=cc[ins.categoria]||'tag-brown';
+    var linkHtml=ins.link?'<a href="'+ins.link+'" target="_blank" style="color:var(--rose-deep);font-size:12px">🔗 Ver</a>':'—';
+    return '<tr><td><strong>'+ins.nombre+'</strong></td>'
+      +'<td><span class="tag '+cat+'">'+ins.categoria+'</span></td>'
+      +'<td>'+(ins.moneda==='USD'?'USD ':'$')+ins.precio.toLocaleString('es-AR')+'</td>'
+      +'<td><span class="tag '+(ins.moneda==='USD'?'tag-gold':'tag-green')+'">'+ins.moneda+'</span></td>'
+      +'<td>'+ins.cantidad.toLocaleString('es-AR')+'</td>'
+      +'<td>'+ins.unidad+'</td>'
+      +'<td>$'+pu.toLocaleString('es-AR',{maximumFractionDigits:2})+'/'+ins.unidad+'</td>'
+      +'<td>'+linkHtml+'</td>'
+      +'<td><div style="display:flex;gap:4px"><button class="btn-icon" onclick="editInsumo('+ins.id+')" title="Editar">✏️</button><button class="btn-icon danger" onclick="deleteInsumo('+ins.id+')" title="Eliminar">🗑️</button></div></td></tr>';
+  }).join('');
+}
+
+// RECETAS
+function openModalReceta(id){
+  editingRecetaId=id||null;currentRecFotoData=null;resetRecetaForm();
+  if(id){
+    var rec=data.recetas.find(function(r){return r.id===id;});
+    if(rec){
+      el('modalRecetaTitle').textContent='Editar receta';
+      el('rec_nombre').value=rec.nombre;el('rec_porciones').value=rec.porciones;
+      el('rec_descripcion').value=rec.descripcion||'';el('rec_precio_venta').value=rec.precioVenta||'';
+      if(rec.fotoData){currentRecFotoData=rec.fotoData;el('rec_foto_preview').innerHTML='<img src="'+rec.fotoData+'" style="width:100%;height:100%;object-fit:cover;border-radius:10px">';}
+      rec.ingredientes.forEach(function(ing){addIngRow(ing);});
+      calcRecetaCosto();
+    }
+  } else {el('modalRecetaTitle').textContent='Nueva receta';addIngRow();}
+  openModal('modalReceta');
+}
+function resetRecetaForm(){
+  el('rec_nombre').value='';el('rec_porciones').value='12';el('rec_descripcion').value='';el('rec_precio_venta').value='';
+  el('rec_foto_preview').innerHTML='🎂';el('ingList').innerHTML='';el('recetaTextoImport').value='';
+  ['recCostoTotal','recCostoMano','recCostoServicios','recCostoFinal','recCostoPorcion'].forEach(function(i){el(i).textContent='$0';});
+  el('rec_ganancia_display').textContent='—';el('rec_ganancia_display').style.color='var(--text-light)';
+  currentRecFotoData=null;
+}
+function previewRecipeFoto(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){currentRecFotoData=ev.target.result;el('rec_foto_preview').innerHTML='<img src="'+ev.target.result+'" style="width:100%;height:100%;object-fit:cover;border-radius:10px">';};r.readAsDataURL(f);}
+function addIngRow(preload){
+  var div=document.createElement('div');div.className='ing-row';
+  var opts=data.insumos.map(function(i){return '<option value="'+i.id+'"'+(preload&&preload.insumoId==i.id?' selected':'')+'>'+i.nombre+' ('+i.unidad+')</option>';}).join('');
+  div.innerHTML='<select class="ing-select" onchange="calcRecetaCosto()" style="flex:2"><option value="">— Insumo —</option>'+opts+'</select>'
+    +'<input type="number" class="ing-qty" placeholder="Cant." value="'+(preload?preload.cantidad:'')+'" min="0" step="0.01" oninput="calcRecetaCosto()" style="flex:1">'
+    +'<span class="ing-cost">$0</span>'
+    +'<button type="button" class="btn-icon danger" onclick="this.parentElement.remove();calcRecetaCosto()">✕</button>';
+  el('ingList').appendChild(div);
+  if(preload)calcRecetaCosto();
+}
+function calcRecetaCosto(){
+  var total=0;
+  document.querySelectorAll('.ing-row').forEach(function(row){
+    var sid=parseInt(row.querySelector('.ing-select').value);
+    var qty=parseFloat(row.querySelector('.ing-qty').value)||0;
+    var cs=row.querySelector('.ing-cost');
+    if(!sid||!qty){cs.textContent='$0';return;}
+    var ins=data.insumos.find(function(i){return i.id===sid;});if(!ins)return;
+    var c=getPrecioUnitario(ins)*qty;total+=c;
+    cs.textContent='$'+c.toLocaleString('es-AR',{maximumFractionDigits:0});
+  });
+  var porciones=parseInt(el('rec_porciones').value)||1;
+  var ce=data.costosExtra;
+  var mano=ce.mano_hora*ce.mano_horas;
+  var serv=ce.servicios_tortas>0?ce.servicios_mes/ce.servicios_tortas:0;
+  var totalFinal=total+mano+serv;
+  el('recCostoTotal').textContent='$'+total.toLocaleString('es-AR',{maximumFractionDigits:0});
+  el('recCostoMano').textContent='$'+mano.toLocaleString('es-AR',{maximumFractionDigits:0});
+  el('recCostoServicios').textContent='$'+serv.toLocaleString('es-AR',{maximumFractionDigits:0});
+  el('recCostoFinal').textContent='$'+totalFinal.toLocaleString('es-AR',{maximumFractionDigits:0});
+  el('recCostoPorcion').textContent='$'+(totalFinal/porciones).toLocaleString('es-AR',{maximumFractionDigits:0});
+  var venta=parseFloat(el('rec_precio_venta').value)||0;
+  var gd=el('rec_ganancia_display');
+  if(venta>0&&totalFinal>0){
+    var gan=venta-totalFinal;var pct=((gan/venta)*100).toFixed(0);
+    gd.textContent=(gan>=0?'+':'')+'$'+gan.toLocaleString('es-AR',{maximumFractionDigits:0})+' ('+pct+'%)';
+    gd.style.color=gan>=0?'#4A8C46':'#C85050';
+  }else{gd.textContent='—';gd.style.color='var(--text-light)';}
+}
+
+// PARSEAR RECETA TEXTO
+function parsearRecetaTexto(){
+  var texto=el('recetaTextoImport').value;
+  if(!texto.trim()){showToast('Pegá el texto de la receta primero ⚠️');return;}
+  var lineas=texto.split(/[\n,;]+/);
+  var unidades=['kg','g','ml','l','taza','tazas','cda','cdita','u','unidad','unidades'];
+  var encontrados=0;
+  lineas.forEach(function(linea){
+    linea=linea.trim();if(!linea)return;
+    // Try to match: number + unit + ingredient name
+    var match=linea.match(/^(\d+[\.,]?\d*)\s*(kg|g|ml|l|tazas?|cditas?|cdas?|u|unidades?|litros?|gramos?)?\s+(.+)/i);
+    if(match){
+      var qty=parseFloat(match[1].replace(',','.'));
+      var unitRaw=(match[2]||'u').toLowerCase().replace('tazas','taza').replace('unidades','u').replace('unidad','u').replace('litros','l').replace('gramos','g').replace('cditas','cdita').replace('cdas','cda');
+      var nombre=match[3].trim().replace(/^\W+|\W+$/g,'');
+      if(!nombre)return;
+      // Find matching insumo
+      var ins=data.insumos.find(function(i){return i.nombre.toLowerCase().indexOf(nombre.toLowerCase())!==-1||nombre.toLowerCase().indexOf(i.nombre.toLowerCase())!==-1;});
+      if(ins){addIngRow({insumoId:ins.id,cantidad:qty});encontrados++;}
+      else{
+        // Add row with qty but no insumo match
+        var div=document.createElement('div');div.className='ing-row';
+        var opts=data.insumos.map(function(i){return '<option value="'+i.id+'">'+i.nombre+' ('+i.unidad+')</option>';}).join('');
+        div.innerHTML='<select class="ing-select" onchange="calcRecetaCosto()" style="flex:2"><option value="">⚠️ '+nombre+' (elegir)</option>'+opts+'</select>'
+          +'<input type="number" class="ing-qty" value="'+qty+'" min="0" step="0.01" oninput="calcRecetaCosto()" style="flex:1">'
+          +'<span class="ing-cost">$0</span>'
+          +'<button type="button" class="btn-icon danger" onclick="this.parentElement.remove();calcRecetaCosto()">✕</button>';
+        el('ingList').appendChild(div);
+        encontrados++;
+      }
+    }
+  });
+  if(encontrados>0){showToast(encontrados+' ingredientes detectados ✓');}
+  else{showToast('No se detectaron ingredientes. Revisá el formato.');}
+  calcRecetaCosto();
+}
+
+function saveReceta(){
+  var nombre=el('rec_nombre').value.trim();
+  if(!nombre){showToast('Ingresá el nombre de la receta ⚠️');return;}
+  var ingredientes=[];var costoIng=0;
+  document.querySelectorAll('.ing-row').forEach(function(row){
+    var sid=parseInt(row.querySelector('.ing-select').value);
+    var qty=parseFloat(row.querySelector('.ing-qty').value)||0;
+    if(!sid||!qty)return;
+    var ins=data.insumos.find(function(i){return i.id===sid;});if(!ins)return;
+    var c=getPrecioUnitario(ins)*qty;costoIng+=c;
+    ingredientes.push({insumoId:sid,cantidad:qty,costo:c});
+  });
+  var ce=data.costosExtra;
+  var mano=ce.mano_hora*ce.mano_horas;
+  var serv=ce.servicios_tortas>0?ce.servicios_mes/ce.servicios_tortas:0;
+  var costoTotal=costoIng+mano+serv;
+  var rec={id:editingRecetaId||Date.now(),nombre:nombre,descripcion:el('rec_descripcion').value.trim(),porciones:parseInt(el('rec_porciones').value)||12,ingredientes:ingredientes,costoIng:costoIng,costoTotal:costoTotal,precioVenta:parseFloat(el('rec_precio_venta').value)||0,fotoData:currentRecFotoData};
+  if(editingRecetaId){var idx=data.recetas.findIndex(function(r){return r.id===editingRecetaId;});data.recetas[idx]=rec;addActivity('Receta editada: '+nombre);}
+  else{data.recetas.push(rec);addActivity('Receta creada: '+nombre);}
+  saveData();closeModal('modalReceta');renderRecetas();refreshDashboard();
+  showToast(editingRecetaId?'Receta actualizada ✓':'Receta guardada ✓');
+}
+function deleteReceta(id){
+  if(!confirm('¿Eliminar esta receta?'))return;
+  var rec=data.recetas.find(function(r){return r.id===id;});
+  data.recetas=data.recetas.filter(function(r){return r.id!==id;});
+  addActivity('Receta eliminada: '+(rec?rec.nombre:''));
+  saveData();renderRecetas();refreshDashboard();showToast('Receta eliminada');
+}
+function duplicarReceta(id){
+  var rec=data.recetas.find(function(r){return r.id===id;});if(!rec)return;
+  var copy=JSON.parse(JSON.stringify(rec));copy.id=Date.now();copy.nombre=copy.nombre+' (copia)';
+  data.recetas.push(copy);addActivity('Receta duplicada: '+copy.nombre);
+  saveData();renderRecetas();refreshDashboard();showToast('Receta duplicada ✓');
+}
+function renderRecetas(){
+  var q=(el('searchReceta')?el('searchReceta').value:'').toLowerCase();
+  var filtered=data.recetas.filter(function(r){return r.nombre.toLowerCase().indexOf(q)!==-1;});
+  var grid=el('recetasGrid'),empty=el('recetasEmpty');
+  if(filtered.length===0){grid.innerHTML='';empty.style.display='';return;}
+  empty.style.display='none';
+  grid.innerHTML=filtered.map(function(rec){
+    var gan=rec.precioVenta-(rec.costoTotal||rec.costoIng||0);
+    var pct=rec.precioVenta>0?((gan/rec.precioVenta)*100).toFixed(0):0;
+    var fill=Math.min(Math.max(pct,0),100);
+    var img=rec.fotoData?'<img src="'+rec.fotoData+'" alt="'+rec.nombre+'">':'<span style="font-size:40px">🎂</span>';
+    return '<div class="recipe-card">'
+      +'<div class="recipe-img">'+img+'</div>'
+      +'<div class="recipe-body">'
+      +'<div class="recipe-name">'+rec.nombre+'</div>'
+      +'<div class="recipe-desc">'+(rec.descripcion||'Sin descripción')+'</div>'
+      +'<div class="recipe-stats">'
+      +'<div class="recipe-stat-row"><span class="recipe-stat-label">Costo total</span><span class="recipe-stat-val">$'+(rec.costoTotal||rec.costoIng||0).toLocaleString('es-AR',{maximumFractionDigits:0})+'</span></div>'
+      +'<div class="recipe-stat-row"><span class="recipe-stat-label">Precio venta</span><span class="recipe-stat-val">$'+(rec.precioVenta||0).toLocaleString('es-AR',{maximumFractionDigits:0})+'</span></div>'
+      +'<div class="recipe-stat-row"><span class="recipe-stat-label">Ganancia</span><span class="recipe-stat-val profit">'+pct+'% ($'+gan.toLocaleString('es-AR',{maximumFractionDigits:0})+')</span></div>'
+      +'<div class="recipe-stat-row"><span class="recipe-stat-label">Por porción</span><span class="recipe-stat-val">$'+((rec.costoTotal||0)/rec.porciones).toLocaleString('es-AR',{maximumFractionDigits:0})+'</span></div>'
+      +'</div><div class="recipe-profit-bar"><div class="recipe-profit-fill" style="width:'+fill+'%"></div></div>'
+      +'</div>'
+      +'<div class="recipe-actions">'
+      +'<button class="btn" style="padding:6px 10px;font-size:12px" onclick="openModalReceta('+rec.id+')">✏️</button>'
+      +'<button class="btn" style="padding:6px 10px;font-size:12px" onclick="duplicarReceta('+rec.id+')">⧉</button>'
+      +'<button class="btn" style="padding:6px 10px;font-size:12px" onclick="generarFacturaDesdeReceta('+rec.id+')">🧾</button>'
+      +'<button class="btn" style="padding:6px 10px;font-size:12px;color:#C85050" onclick="deleteReceta('+rec.id+')">🗑️</button>'
+      +'</div></div>';
+  }).join('');
+}
+
+// DASHBOARD
+function refreshDashboard(){
+  var ti=data.insumos.length,tr=data.recetas.length;
+  var gan=data.recetas.reduce(function(s,r){return s+(r.precioVenta-(r.costoTotal||r.costoIng||0));},0);
+  var ven=data.recetas.reduce(function(s,r){return s+(r.precioVenta||0);},0);
+  el('dashStats').innerHTML='<div class="stat-card rose"><div class="stat-label">Recetas</div><div class="stat-value">'+tr+'</div><div class="stat-sub">en catálogo</div></div>'
+    +'<div class="stat-card gold"><div class="stat-label">Insumos</div><div class="stat-value">'+ti+'</div><div class="stat-sub">cargados</div></div>'
+    +'<div class="stat-card brown"><div class="stat-label">Ventas est.</div><div class="stat-value">$'+ven.toLocaleString('es-AR',{maximumFractionDigits:0})+'</div><div class="stat-sub">suma precios venta</div></div>'
+    +'<div class="stat-card green"><div class="stat-label">Ganancia est.</div><div class="stat-value">$'+gan.toLocaleString('es-AR',{maximumFractionDigits:0})+'</div><div class="stat-sub">total acumulado</div></div>';
+  var sorted=data.recetas.filter(function(r){return r.precioVenta>0;}).slice().sort(function(a,b){
+    return ((b.precioVenta-(b.costoTotal||0))/b.precioVenta)-((a.precioVenta-(a.costoTotal||0))/a.precioVenta);
+  }).slice(0,5);
+  el('topRecipes').innerHTML=sorted.length?sorted.map(function(r,i){
+    var pct=((r.precioVenta-(r.costoTotal||0))/r.precioVenta*100).toFixed(0);
+    var g=r.precioVenta-(r.costoTotal||0);
+    return '<div class="rank-item"><div class="rank-num">'+(i+1)+'</div><div class="rank-info"><div class="rank-name">'+r.nombre+'</div><div class="rank-profit">$'+g.toLocaleString('es-AR',{maximumFractionDigits:0})+' ganancia</div></div><span class="rank-pct">'+pct+'%</span></div>';
+  }).join(''):'<div style="color:var(--text-light);font-size:13px">Cargá recetas con precio de venta.</div>';
+  el('activityList').innerHTML=(data.activity||[]).slice(-6).reverse().map(function(a){return '<div class="activity-item"><div class="activity-dot"></div>'+a+'</div>';}).join('')||'<div style="color:var(--text-light);font-size:13px">Sin actividad.</div>';
+}
+
+// CALCULADORA
+function calcular(){
+  var costo=parseFloat(el('calcCosto').value)||0;
+  var venta=parseFloat(el('calcVenta').value)||0;
+  var porciones=parseInt(el('calcPorciones').value)||1;
+  var incMano=el('calcIncMano').value==='1';
+  var incLog=el('calcIncLogistica').value==='1';
+  var extra=getCostosExtraTotal(incLog)-(incLog?0:0);
+  if(incMano){var ce=data.costosExtra;extra=ce.mano_hora*ce.mano_horas+(ce.servicios_tortas>0?ce.servicios_mes/ce.servicios_tortas:0)+(incLog?ce.logistica:0);}
+  else{var ce2=data.costosExtra;extra=(ce2.servicios_tortas>0?ce2.servicios_mes/ce2.servicios_tortas:0)+(incLog?ce2.logistica:0);}
+  var costoTotal=costo+extra;
+  var r=el('calcResult');
+  if(!costo||!venta){r.innerHTML='<div style="color:var(--text-light);font-size:13px;width:100%">Ingresá costo y precio de venta para ver los resultados.</div>';return;}
+  var mpCom=(data.costosExtra.mp_pct||0)/100*venta;
+  var gan=venta-costoTotal-mpCom;
+  var pct=((gan/venta)*100).toFixed(1);
+  var mu=((gan/costoTotal)*100).toFixed(1);
+  r.innerHTML='<div class="calc-res-item"><div class="calc-res-label">Ganancia neta</div><div class="calc-res-val '+(gan>=0?'good':'bad')+'">$'+gan.toLocaleString('es-AR',{maximumFractionDigits:0})+'</div></div>'
+    +'<div class="calc-res-item"><div class="calc-res-label">Margen</div><div class="calc-res-val '+(pct>=0?'good':'bad')+'">'+pct+'%</div></div>'
+    +'<div class="calc-res-item"><div class="calc-res-label">Costo total</div><div class="calc-res-val">$'+costoTotal.toLocaleString('es-AR',{maximumFractionDigits:0})+'</div></div>'
+    +'<div class="calc-res-item"><div class="calc-res-label">Com. MP</div><div class="calc-res-val">$'+mpCom.toLocaleString('es-AR',{maximumFractionDigits:0})+'</div></div>'
+    +'<div class="calc-res-item"><div class="calc-res-label">Por porción</div><div class="calc-res-val">$'+(costo/porciones).toLocaleString('es-AR',{maximumFractionDigits:0})+'</div></div>';
+}
+function calcularDesdeMargen(){
+  var costo=parseFloat(el('calcCosto').value)||0;var margen=parseFloat(el('calcMargen').value)||0;
+  if(!costo||!margen)return;
+  el('calcVenta').value=(costo/(1-margen/100)).toFixed(0);calcular();
+}
+
+// FORMA DE PAGO
+var pagoActual = 'mercadopago';
+function setPago(tipo, btn){
+  pagoActual = tipo;
+  document.querySelectorAll('.pago-btn').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+  el('fac_mp_row').style.display = (tipo==='mercadopago')?'':'none';
+  el('fac_cbu_row').style.display = (tipo==='transferencia'||tipo==='deposito')?'':'none';
+  renderFactura();
+}
+
+function getFacturaTexto(){
+  var brand=data.brandName||'Baked by Fran';
+  var cliente=el('fac_cliente').value||'Cliente';
+  var desc=el('fac_desc').value||'—';
+  var fecha=el('fac_fecha').value||'—';
+  var precio=parseFloat(el('fac_precio').value)||0;
+  var sena=parseFloat(el('fac_sena').value)||0;
+  var saldo=precio-sena;
+  var nota=el('fac_nota').value||'¡Gracias por tu confianza!';
+  var pagoTexto={mercadopago:'💳 Mercado Pago',efectivo:'💵 Efectivo',transferencia:'🏦 Transferencia bancaria',deposito:'📥 Depósito bancario'}[pagoActual]||'—';
+  var cbu=el('fac_cbu')?el('fac_cbu').value:'';
+  var mp=el('fac_mp')?el('fac_mp').value:'';
+  var NL='\n';
+  var txt='🎂 *'+brand+'*'+NL;
+  txt+='━━━━━━━━━━━━━━━━━━'+NL;
+  txt+='📋 *Detalle de pedido*'+NL+NL;
+  txt+='👤 *Para:* '+cliente+NL;
+  txt+='📅 *Entrega:* '+fecha+NL+NL;
+  txt+='🎂 *Pedido:* '+desc+NL+NL;
+  txt+='💰 *Total:* $'+precio.toLocaleString('es-AR')+NL;
+  if(sena>0){txt+='✅ *Seña abonada:* $'+sena.toLocaleString('es-AR')+NL;txt+='⏳ *Saldo a abonar:* $'+saldo.toLocaleString('es-AR')+NL;}
+  txt+=NL+'💳 *Forma de pago:* '+pagoTexto+NL;
+  if(pagoActual==='mercadopago'&&mp)txt+='🔗 *Link de pago:* '+mp+NL;
+  if((pagoActual==='transferencia'||pagoActual==='deposito')&&cbu)txt+='🏦 *CBU/Alias:* '+cbu+NL;
+  txt+=NL+nota;
+  return txt;
+}
+function compartirWhatsApp(){
+  var txt = getFacturaTexto();
+  var url = 'https://wa.me/?text=' + encodeURIComponent(txt);
+  window.open(url, '_blank');
+}
+
+function compartirMail(){
+  var brand = data.brandName||'Baked by Fran';
+  var cliente = el('fac_cliente').value||'';
+  var txt = getFacturaTexto();
+  var asunto = encodeURIComponent('Detalle de pedido — '+brand);
+  var cuerpo = encodeURIComponent(txt.replace(/\*/g,''));
+  window.open('mailto:?subject='+asunto+'&body='+cuerpo, '_blank');
+}
+
+// FACTURA
+function renderFactura(){
+  var cliente=el('fac_cliente').value||'Cliente';
+  var desc=el('fac_desc').value||'—';
+  var fecha=el('fac_fecha').value||'—';
+  var precio=parseFloat(el('fac_precio').value)||0;
+  var sena=parseFloat(el('fac_sena').value)||0;
+  var saldo=precio-sena;
+  var mp=(el('fac_mp')?el('fac_mp').value:'')|| (data.costosExtra.mp_link||'');
+  var cbu=el('fac_cbu')?el('fac_cbu').value:'';
+  var nota=el('fac_nota').value||'¡Gracias por tu confianza!';
+  var brand=data.brandName||'Baked by Fran';
+  var pagoLabels={mercadopago:'💳 Mercado Pago',efectivo:'💵 Efectivo',transferencia:'🏦 Transferencia bancaria',deposito:'📥 Depósito bancario'};
+  var pagoLabel=pagoLabels[pagoActual]||'—';
+  var pagoExtra='';
+  if(pagoActual==='mercadopago'&&mp) pagoExtra='<div style="margin-top:8px"><a href="'+mp+'" target="_blank" style="color:var(--rose-deep);font-weight:500;font-size:14px">🔗 Pagar ahora</a></div>';
+  if((pagoActual==='transferencia'||pagoActual==='deposito')&&cbu) pagoExtra='<div style="margin-top:8px;font-size:13px;color:var(--text-dark)">CBU/Alias: <strong>'+cbu+'</strong></div>';
+  el('facturaPreview').innerHTML='<div class="factura-header">'
+    +'<div class="factura-brand">'+brand+'</div>'
+    +'<div class="factura-sub">Detalle de pedido</div>'
+    +'</div>'
+    +'<div style="margin-bottom:16px;font-size:13px"><strong>Para:</strong> '+cliente+'<br><strong>Entrega:</strong> '+fecha+'</div>'
+    +'<div class="factura-row"><span>📋 Detalle</span><span style="text-align:right;max-width:200px">'+desc+'</span></div>'
+    +(sena>0?'<div class="factura-row"><span>✅ Seña abonada</span><span>- $'+sena.toLocaleString('es-AR',{maximumFractionDigits:0})+'</span></div>':'')
+    +'<div class="factura-total"><span>Total</span><span>$'+precio.toLocaleString('es-AR',{maximumFractionDigits:0})+'</span></div>'
+    +(sena>0?'<div style="display:flex;justify-content:space-between;font-size:14px;color:var(--rose-deep);font-weight:600;margin-top:4px"><span>Saldo a abonar</span><span>$'+saldo.toLocaleString('es-AR',{maximumFractionDigits:0})+'</span></div>':'')
+    +'<div class="factura-mp"><strong>'+pagoLabel+'</strong>'+pagoExtra+'</div>'
+    +'<div style="margin-top:16px;font-size:12px;color:var(--text-light);text-align:center">'+nota+'</div>';
+}
+function generarFacturaDesdeReceta(id){
+  var rec=data.recetas.find(function(r){return r.id===id;});if(!rec)return;
+  el('fac_desc').value=rec.nombre+(rec.descripcion?' — '+rec.descripcion:'');
+  el('fac_precio').value=rec.precioVenta||'';
+  el('fac_mp').value=data.costosExtra.mp_link||'';
+  renderFactura();showSection('factura',null);
+  showToast('Factura generada desde receta ✓');
+}
+function imprimirFactura(){
+  var brand=data.brandName||'Baked by Fran';
+  renderFactura();
+  var contenido=el('facturaPreview').innerHTML;
+  var win=window.open('','_blank');
+  win.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Factura '+brand+'</title><style>body{font-family:Georgia,serif;padding:40px;color:#3D2B1F;max-width:500px;margin:auto}.factura-brand{font-size:28px;color:#C4637E;font-weight:600;text-align:center}.factura-sub{font-size:12px;color:#B8967A;text-align:center;letter-spacing:.08em;text-transform:uppercase;margin-top:4px}.factura-header{text-align:center;margin-bottom:24px;border-bottom:2px solid #F5D6E2;padding-bottom:20px}.factura-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(200,150,120,.2);font-size:14px}.factura-total{display:flex;justify-content:space-between;padding:12px 0;font-weight:600;font-size:16px;border-top:2px solid #F5D6E2;margin-top:8px}.factura-mp{margin-top:20px;text-align:center;background:#FDF0F5;border-radius:10px;padding:16px}.factura-mp a{color:#C4637E;font-weight:500;font-size:14px}</style></head><body>'+contenido+'</body></html>');
+  win.document.close();setTimeout(function(){win.print();},400);
+}
+
+// NOTAS MÚLTIPLES
+var editingNotaId = null;
+function openModalNota(id){
+  editingNotaId = id||null;
+  el('modalNota').classList.add('open');
+  if(id){
+    var n=data.notas.find(function(x){return x.id===id;});
+    if(n){el('modalNotaTitle').textContent='Editar nota';el('nota_titulo').value=n.titulo;el('nota_contenido').value=n.contenido;}
+  } else {el('modalNotaTitle').textContent='Nueva nota';el('nota_titulo').value='';el('nota_contenido').value='';}
+}
+function saveNota(){
+  var titulo=el('nota_titulo').value.trim()||'Sin título';
+  var contenido=el('nota_contenido').value.trim();
+  if(!contenido){showToast('Escribí algo en la nota ⚠️');return;}
+  if(!Array.isArray(data.notas))data.notas=[];
+  var nota={id:editingNotaId||Date.now(),titulo:titulo,contenido:contenido,fecha:new Date().toLocaleDateString('es-AR')};
+  if(editingNotaId){var idx=data.notas.findIndex(function(n){return n.id===editingNotaId;});data.notas[idx]=nota;}
+  else data.notas.push(nota);
+  saveData();closeModal('modalNota');renderNotas();showToast('Nota guardada ✓');
+}
+function deleteNota(id){
+  if(!confirm('¿Eliminar esta nota?'))return;
+  data.notas=data.notas.filter(function(n){return n.id!==id;});
+  saveData();renderNotas();showToast('Nota eliminada');
+}
+function renderNotas(){
+  if(!Array.isArray(data.notas))data.notas=[];
+  var grid=el('notasGrid'),empty=el('notasEmpty');
+  if(data.notas.length===0){grid.innerHTML='';empty.style.display='';return;}
+  empty.style.display='none';
+  var colors=['#FDF0F5','#FBF7F0','#F0F5FB','#F5FBF0','#FBF5F0'];
+  grid.innerHTML=data.notas.slice().reverse().map(function(n,i){
+    var bg=colors[i%colors.length];
+    var prev=n.contenido.length>120?n.contenido.substring(0,120)+'...':n.contenido;
+    return '<div class="nota-card" style="background:'+bg+'">'
+      +'<div class="nota-card-actions"><button class="btn-icon" onclick="openModalNota('+n.id+')" title="Editar">✏️</button><button class="btn-icon danger" onclick="deleteNota('+n.id+')" title="Eliminar">🗑️</button></div>'
+      +'<div class="nota-card-title" onclick="openModalNota('+n.id+')">'+n.titulo+'</div>'
+      +'<div class="nota-card-preview">'+prev+'</div>'
+      +'<div class="nota-card-date">'+n.fecha+'</div>'
+      +'</div>';
+  }).join('');
+}
+
+// BACKUP
+function exportBackup(){
+  var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;
+  a.download='baked-by-fran-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  a.click();URL.revokeObjectURL(url);showToast('Backup exportado ✓');
+}
+function importBackup(e){
+  var f=e.target.files[0];if(!f)return;
+  var r=new FileReader();r.onload=function(ev){
+    try{var imp=JSON.parse(ev.target.result);
+      if(!imp.insumos||!imp.recetas)throw new Error();
+      data=Object.assign({costosExtra:{mano_hora:0,mano_horas:0,servicios_mes:0,servicios_tortas:0,logistica:0,mp_pct:0,mp_link:''},notas:''},imp);
+      saveData();init();showToast('Backup importado ✓');
+    }catch(err){showToast('Archivo inválido ⚠️');}
+  };r.readAsText(f);
+}
+function exportCSV(){
+  var rows=[['Nombre','Descripción','Costo ingredientes','Costo total','Precio venta','Ganancia','Margen %','Porciones','Costo/porción']];
+  data.recetas.forEach(function(r){
+    var ct=r.costoTotal||r.costoIng||0;var g=r.precioVenta-ct;var pct=r.precioVenta>0?((g/r.precioVenta)*100).toFixed(1):0;
+    rows.push([r.nombre,r.descripcion||'',r.costoIng?r.costoIng.toFixed(2):ct.toFixed(2),ct.toFixed(2),(r.precioVenta||0).toFixed(2),g.toFixed(2),pct,r.porciones,(ct/r.porciones).toFixed(2)]);
+  });
+  var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(',');}).join('\n');
+  var blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
+  var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download='recetas.csv';a.click();URL.revokeObjectURL(url);
+  showToast('CSV exportado ✓');
+}
+function exportExcelReceta(){
+  // Populate select and open modal
+  var sel=el('excelRecetaSel');
+  sel.innerHTML=data.recetas.map(function(r){return '<option value="'+r.id+'">'+r.nombre+'</option>';}).join('');
+  if(data.recetas.length===0){showToast('No hay recetas cargadas ⚠️');return;}
+  openModal('modalExcelReceta');
+}
+function generarExcelReceta(){
+  var id=parseInt(el('excelRecetaSel').value);
+  var rec=data.recetas.find(function(r){return r.id===id;});
+  if(!rec){closeModal('modalExcelReceta');return;}
+  var ce=data.costosExtra;
+  var mano=ce.mano_hora*ce.mano_horas;
+  var serv=ce.servicios_tortas>0?ce.servicios_mes/ce.servicios_tortas:0;
+  var rows=[['BAKED BY FRAN — Costos de receta',''],[''],
+    ['Receta',rec.nombre],['Descripción',rec.descripcion||''],['Porciones',rec.porciones],[''],
+    ['INGREDIENTES',''],['Insumo','Cantidad','Unidad','Costo ($)']];
+  rec.ingredientes.forEach(function(ing){
+    var ins=data.insumos.find(function(i){return i.id===ing.insumoId;});
+    if(ins)rows.push([ins.nombre,ing.cantidad,ins.unidad,ing.costo.toFixed(2)]);
+  });
+  rows.push(['']);
+  rows.push(['COSTOS ADICIONALES','']);
+  rows.push(['Mano de obra',mano.toFixed(2)]);
+  rows.push(['Servicios (luz/gas)',serv.toFixed(2)]);
+  rows.push(['']);
+  var costoTotal=rec.costoTotal||rec.costoIng||0;
+  rows.push(['COSTO TOTAL',(costoTotal).toFixed(2)]);
+  rows.push(['Costo por porción',(costoTotal/rec.porciones).toFixed(2)]);
+  rows.push(['Precio de venta',(rec.precioVenta||0).toFixed(2)]);
+  var gan=(rec.precioVenta||0)-costoTotal;
+  rows.push(['Ganancia',gan.toFixed(2)]);
+  rows.push(['Margen %',rec.precioVenta>0?((gan/rec.precioVenta)*100).toFixed(1)+'%':'—']);
+  var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c||'').replace(/"/g,'""')+'"';}).join(',');}).join('\n');
+  var blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
+  var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=rec.nombre.replace(/\s+/g,'-')+'-costos.csv';a.click();URL.revokeObjectURL(url);
+  closeModal('modalExcelReceta');showToast('Excel exportado ✓');
+}
+function exportPDF(){
+  var win=window.open('','_blank');
+  var st='body{font-family:Georgia,serif;color:#3D2B1F;padding:40px}h1{font-size:28px;color:#C4637E;margin-bottom:4px}.sub{color:#B8967A;font-size:14px;margin-bottom:32px}h2{font-size:18px;color:#8B6347;border-bottom:1px solid #F5D6E2;padding-bottom:8px;margin-top:32px}table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}th{background:#F5D6E2;padding:10px;text-align:left;font-size:11px}td{padding:10px;border-bottom:1px solid #F2EAD8}.profit{color:#4A8C46;font-weight:bold}.footer{margin-top:40px;font-size:12px;color:#B8967A;text-align:center}';
+  var rr=data.recetas.map(function(r){var ct=r.costoTotal||r.costoIng||0;var g=r.precioVenta-ct;var pct=r.precioVenta>0?((g/r.precioVenta)*100).toFixed(0):0;return '<tr><td>'+r.nombre+'</td><td>'+(r.descripcion||'—')+'</td><td>$'+ct.toLocaleString('es-AR',{maximumFractionDigits:0})+'</td><td>$'+(r.precioVenta||0).toLocaleString('es-AR',{maximumFractionDigits:0})+'</td><td class="profit">$'+g.toLocaleString('es-AR',{maximumFractionDigits:0})+' ('+pct+'%)</td></tr>';}).join('');
+  var ir=data.insumos.map(function(ins){var pu=getPrecioUnitario(ins);return '<tr><td>'+ins.nombre+'</td><td>'+ins.categoria+'</td><td>'+(ins.moneda==='USD'?'USD ':'$')+ins.precio+'</td><td>'+ins.cantidad+' '+ins.unidad+'</td><td>$'+pu.toLocaleString('es-AR',{maximumFractionDigits:2})+'/'+ins.unidad+'</td></tr>';}).join('');
+  win.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><style>'+st+'</style></head><body><h1>'+(data.brandName||'Baked by Fran')+'</h1><div class="sub">Exportado el '+new Date().toLocaleDateString('es-AR')+'</div><h2>Recetas</h2><table><thead><tr><th>Receta</th><th>Descripción</th><th>Costo</th><th>Precio venta</th><th>Ganancia</th></tr></thead><tbody>'+rr+'</tbody></table><h2>Insumos</h2><table><thead><tr><th>Insumo</th><th>Categoría</th><th>Precio</th><th>Cantidad</th><th>Precio/unidad</th></tr></thead><tbody>'+ir+'</tbody></table><div class="footer">Baked by Fran 🎂 — '+new Date().toLocaleString('es-AR')+'</div></body></html>');
+  win.document.close();setTimeout(function(){win.print();},400);
+}
+
+// ACTIVITY
+function addActivity(msg){if(!data.activity)data.activity=[];var d=new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});data.activity.push(d+' — '+msg);if(data.activity.length>30)data.activity.shift();}
+
+// TOAST
+function showToast(msg){var t=el('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2800);}
+
+// START
+init();
+</script>
+</body>
+</html>
